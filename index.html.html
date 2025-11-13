@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Practical 7 (No Bootstrap)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header */
+    .dashboard-header {
+      background-color: #343a40;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* Accordion */
+    .accordion {
+      width: 90%;
+      max-width: 900px;
+      margin: 20px auto;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .accordion-item {
+      border: 1px solid #ddd;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .accordion-header {
+      background-color: #e9ecef;
+      cursor: pointer;
+      padding: 15px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .accordion-header:hover {
+      background-color: #dcdcdc;
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 20px;
+      border-top: 1px solid #ddd;
+      background-color: #fff;
+    }
+
+    .accordion-item.active .accordion-body {
+      display: block;
+    }
+
+    /* Flip Cards */
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      width: 250px;
+      height: 250px;
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .flip-card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .flip-card-back {
+      background-color: #007bff;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transform: rotateY(180deg);
+      padding: 20px;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #343a40;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 5px;
+      color: #fff;
+    }
+
+    .bg-success { background-color: #28a745; }
+    .bg-warning { background-color: #ffc107; color: #000; }
+    .bg-danger { background-color: #dc3545; }
+
+    /* Form */
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-primary { background-color: #007bff; color: #fff; }
+    .btn-secondary { background-color: #6c757d; color: #fff; }
+
+    /* Alerts & Progress */
+    .alert {
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .alert-success { background-color: #d4edda; color: #155724; }
+    .alert-danger { background-color: #f8d7da; color: #721c24; }
+    .alert-warning { background-color: #fff3cd; color: #856404; }
+
+    .progress {
+      width: 100%;
+      background-color: #e9ecef;
+      border-radius: 5px;
+      overflow: hidden;
+      height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      text-align: center;
+      color: #fff;
+    }
+
+    .bg-success-bar { background-color: #28a745; }
+    .bg-info-bar { background-color: #17a2b8; animation: move 2s linear infinite; }
+
+    @keyframes move {
+      from { background-position: 0 0; }
+      to { background-position: 40px 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="dashboard-header">
+    <h2>Dashboard</h2>
+  </header>
+
+  <div class="accordion">
+
+    <!-- Flip Cards -->
+    <div class="accordion-item">
+      <div class="accordion-header">Flip Cards</div>
+      <div class="accordion-body">
+        <div class="row">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="Card7.jpg" alt="Users">
+              </div>
+              <div class="flip-card-back">
+                <h5>Users</h5>
+                <p>1,250 Active Users</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="card8.jpg" alt="Revenue">
+              </div>
+              <div class="flip-card-back" style="background-color:#28a745;">
+                <h5>Revenue</h5>
+                <p>$85,000</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="Card6.jpg" alt="Orders">
+              </div>
+              <div class="flip-card-back" style="background-color:#ffc107; color:black;">
+                <h5>New Orders</h5>
+                <p>320 Today</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="accordion-item">
+      <div class="accordion-header">Data Table</div>
+      <div class="accordion-body">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Aarav</td><td>aarav@example.com</td><td><span class="badge bg-success">Active</span></td></tr>
+            <tr><td>2</td><td>Meera</td><td>meera@example.com</td><td><span class="badge bg-warning">Pending</span></td></tr>
+            <tr><td>3</td><td>Rohan</td><td>rohan@example.com</td><td><span class="badge bg-danger">Inactive</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="accordion-item">
+      <div class="accordion-header">Registration Form</div>
+      <div class="accordion-body">
+        <form>
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter full name">
+
+          <label>Email Address</label>
+          <input type="email" placeholder="Enter email">
+
+          <label>Password</label>
+          <input type="password" placeholder="Enter password">
+
+          <button type="submit" class="btn-primary">Register</button>
+          <button type="reset" class="btn-secondary">Cancel</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Alerts & Progress -->
+    <div class="accordion-item">
+      <div class="accordion-header">Alerts & Progress</div>
+      <div class="accordion-body">
+        <div class="alert alert-success">Operation completed successfully!</div>
+        <div class="alert alert-danger">Error: Something went wrong.</div>
+        <div class="alert alert-warning">Warning: Check your inputs.</div>
+
+        <h6>Project Progress</h6>
+        <div class="progress">
+          <div class="progress-bar bg-success-bar" style="width:75%">75%</div>
+        </div>
+        <div class="progress">
+          <div class="progress-bar bg-info-bar" style="width:50%">50%</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Simple accordion toggle (no JS library used) -->
+  <script>
+    const items = document.querySelectorAll('.accordion-item');
+    items.forEach(item => {
+      item.querySelector('.accordion-header').addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
